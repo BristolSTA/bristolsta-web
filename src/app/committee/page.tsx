@@ -36,7 +36,7 @@ export default function AboutUs() {
         <ul>
           <CommitteeLi role="President" people="Andrew" />
           <CommitteeLi role="Vice President" mail="vp" people="Alina" />
-          <CommitteeLi role="Secretary" people="Lily" />
+          <CommitteeLi role="Secretary" people="Lili" />
           <CommitteeLi
             role="Equalities & Welfare Officers"
             mail="equalities"
@@ -64,14 +64,14 @@ export default function AboutUs() {
             mail="social"
             people="Eleanor & Ethan"
           />
-          <CommitteeLi role="Webmaster" people="Clara" />
+          <CommitteeLi role="Webmasters" people="Isabelle & Zuhayr" />
           <CommitteeLi role="New Members' Rep" mail="nmr" people="Cathy & Li" />
           <CommitteeLi role="Alumni Rep" mail="alumni" people="Archie" />
           <CommitteeLi role="Signator" people="Archie" />
           <CommitteeLi
             role="Confectionary Store Managers"
             mail="confectionary"
-            people="Elanor & Freddie"
+            people="Eleanor & Freddie"
           />
         </ul>
       </StaTextContainer>
