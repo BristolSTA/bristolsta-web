@@ -4,6 +4,7 @@ import StaTextContainer from "@/components/sta-text-container";
 import StaText from "@/components/sta-text";
 import { Link } from "react-aria-components";
 import StaLinkButton from "@/components/sta-link-button";
+import EmailLink from "@/components/email-link";
 import Image from "next/image";
 import { CalendarRangeIcon } from "lucide-react";
 
@@ -75,9 +76,8 @@ export default function GetInvolvedInfo() {
       <StaTextContainer>
         <StaText>
           If you have any questions about joining or getting involved, please
-          reach out to us by joining our Discord server or emailing our New
-          Members&apos; Rep at{" "}
-          <Link href="mailto:nmr@bristolsta.com">nmr@bristolsta.com</Link>.
+          reach out to us by joining our Discord server or{" "}
+          <EmailLink user="nmr">emailing our New Members&apos; Rep</EmailLink>.
         </StaText>
       </StaTextContainer>
     </>
