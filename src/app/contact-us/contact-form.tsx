@@ -1,7 +1,7 @@
 "use client";
 import { Turnstile } from "nextjs-turnstile";
 import StaText from "@/components/sta-text";
-import { sendContactMessage, verification } from "./verify-turnstile";
+import { sendContactMessage } from "./verify-turnstile";
 import { Button } from "react-aria-components";
 import { redirect } from "next/navigation";
 import { SubmitEvent } from "react";
@@ -10,30 +10,26 @@ export default function ContactForm() {
   const handleSubmit = async (e: SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    const token: string =
-      formData.get("cf-turnstile-response")?.toString() ?? "";
-    if (await verification(token)) {
-      const name: string | undefined = formData.get("name")?.toString().trim();
-      const email: string | undefined = formData
-        .get("email")
-        ?.toString()
-        .trim();
-      const message: string | undefined = formData
-        .get("message")
-        ?.toString()
-        .trim();
+    const result = await sendContactMessage({
+      token: formData.get("cf-turnstile-response")?.toString() ?? "",
+      name: formData.get("name")?.toString() ?? "",
+      email: formData.get("email")?.toString() ?? "",
+      message: formData.get("message")?.toString() ?? "",
+    });
 
-      if (!name || !email || !message) {
-        throw new Error("Missing required form fields");
-      }
-
-      const markdownMessage = `# New Website Message\nFrom: **${name}** (\`${email}\`) \n## Message\n>>> ${message}`;
-      await sendContactMessage(markdownMessage);
+    if (result.ok) {
       alert("Message sent! Thank you for getting in touch ❤️");
       redirect("/");
-    } else {
-      console.log("Verification failed");
+    } else if (result.error === "captcha") {
       alert("Please complete the CAPTCHA or try again to send your message.");
+    } else if (result.error === "invalid") {
+      alert(
+        "Please check your name, email and message (up to 1500 characters) and try again.",
+      );
+    } else {
+      alert(
+        "Sorry, something went wrong sending your message. Please try again later.",
+      );
     }
   };
 
@@ -42,16 +38,28 @@ export default function ContactForm() {
       <div className="flex flex-row">
         <StaText className="form-group">
           <label htmlFor="name">Name</label>
-          <input type="text" id="name" name="name" required />
+          <input type="text" id="name" name="name" maxLength={100} required />
         </StaText>
         <StaText className="form-group">
           <label htmlFor="email">Email</label>
-          <input type="email" id="email" name="email" required />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            maxLength={254}
+            required
+          />
         </StaText>
       </div>
       <StaText className="form-group">
         <label htmlFor="message">Message</label>
-        <textarea id="message" name="message" rows={4} required></textarea>
+        <textarea
+          id="message"
+          name="message"
+          rows={4}
+          maxLength={1500}
+          required
+        ></textarea>
       </StaText>
       <div className="mx-3">
         <Turnstile

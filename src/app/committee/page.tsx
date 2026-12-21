@@ -1,7 +1,7 @@
 import StaTitle from "@/components/sta-title";
 import StaText from "@/components/sta-text";
 import StaTextContainer from "@/components/sta-text-container";
-import Link from "next/link";
+import EmailLink from "@/components/email-link";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -19,10 +19,7 @@ function CommitteeLi({
 }) {
   return (
     <li>
-      <Link href={`mailto:${mail ? mail : role.toLowerCase()}@bristolsta.com`}>
-        {role}
-      </Link>{" "}
-      – {people}
+      <EmailLink user={mail ?? role.toLowerCase()}>{role}</EmailLink> – {people}
     </li>
   );
 }
